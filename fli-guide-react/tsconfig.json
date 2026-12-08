@@ -1,8 +1,8 @@
 {
    "compilerOptions": {
       "target": "ES2022",
-      "module": "NodeNext",
-      "moduleResolution": "NodeNext",
+      "module": "ESNext",
+      "moduleResolution": "Bundler",
       "strict": true,
       "noEmit": true,
       "allowImportingTsExtensions": true,
@@ -10,5 +10,5 @@
       "skipLibCheck": true,
       "types": ["node"]
    },
-   "include": ["scripts", "src/data/game"]
+   "include": ["scripts", "src/data/game", "src/lib"]
 }

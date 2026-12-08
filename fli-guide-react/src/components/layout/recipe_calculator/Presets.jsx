@@ -80,8 +80,6 @@ const Presets = ({
                <Typography>
                   The following presets are designed to help you quickly fill
                   your recipe calculator with commonly used configurations.
-                  Please be aware that selecting multiple options can impact performance. Give the
-                  calculator a few seconds to update after making changes.
                </Typography>
             </Box>
 

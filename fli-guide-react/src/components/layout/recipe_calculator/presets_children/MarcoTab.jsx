@@ -5,11 +5,15 @@ import {
    ToggleButtonGroup,
 } from "@mui/material";
 
-// Data import
-import marcoRanks from "../../../../data/marcoRanks";
+import { gameData } from "../../../../lib/calculator";
 
 // Import shared styles
 import { toggleStyles, tabPanelBoxStyles } from "../../../../shared/presetStyles";
+
+const marcoRanks = gameData.marcoRanks.map((rank) => ({
+   id: rank,
+   label: `Rank ${rank}`,
+}));
 
 const MarcoTab = ({ selectedMarcoRanks, onMarcoRanksChange }) => {
    return (

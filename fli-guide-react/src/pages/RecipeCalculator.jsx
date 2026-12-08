@@ -1,9 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { Container, Grid, Box, Button } from "@mui/material";
-import api from "../api/axios";
+import { gameData } from "../lib/calculator";
 
 // Data and component imports
-import lifeRanksData from "../data/lifeRanks";
 import BaseLayout from "../components/layout/templates/BaseLayout";
 import WingWrapper from "../components/ui/WingWrapper";
 import Presets from "../components/layout/recipe_calculator/Presets";
@@ -11,6 +10,14 @@ import RecipeForm from "../components/layout/recipe_calculator/RecipeForm";
 import Results from "../components/layout/recipe_calculator/Results";
 import MaterialSources from "../components/layout/recipe_calculator/MaterialSources";
 import headerImage from "../assets/images/banners/world_crafting_icons.jpg";
+
+const toRow = (recipe, quantity) => ({
+   key: crypto.randomUUID(),
+   id: recipe.id,
+   name: recipe.name,
+   rank: recipe.rank,
+   quantity,
+});
 
 const RecipeCalculator = () => {
    const [results, setResults] = useState({
@@ -45,59 +52,19 @@ const RecipeCalculator = () => {
 
    // EFFECT 1: Handles the preset tabs (Quests, Marco's)
    useEffect(() => {
-      const fetchPresetRecipes = async () => {
-         const params = new URLSearchParams();
-         let hasActiveFilter = false;
-
-         if (
-            tabIndex === 0 &&
-            selectedLife.length > 0 &&
-            selectedRanks.length > 0
-         ) {
-            const matchingLifeRankIds = lifeRanksData
-               .filter(
-                  (lr) =>
-                     selectedLife.includes(lr.profession) &&
-                     selectedRanks.includes(lr.rank)
-               )
-               .map((lr) => lr.id);
-            if (matchingLifeRankIds.length > 0) {
-               params.append("lifeRankIds", matchingLifeRankIds.join(","));
-               hasActiveFilter = true;
-            }
-         } else if (tabIndex === 1 && selectedMarco.length > 0) {
-            params.append("marcoRankIds", selectedMarco.join(","));
-            hasActiveFilter = true;
-         }
-
-         if (!hasActiveFilter) {
-            setRecipeRows([]);
-            return;
-         }
-
-         try {
-            const res = await api.get(`/recipes?${params.toString()}`);
-            const newRows = res.data.map((recipe) => {
-               let presetQuantity = 1;
-               if (tabIndex === 1 && recipe.marcoRequirements?.length > 0) {
-                  presetQuantity = recipe.marcoRequirements[0].quantity;
-               }
-               return {
-                  key: crypto.randomUUID(),
-                  id: recipe.id,
-                  name: recipe.rank
-                     ? `${recipe.name} (${recipe.rank})`
-                     : recipe.name,
-                  quantity: presetQuantity,
-               };
-            });
-            setRecipeRows(newRows);
-         } catch (err) {
-            console.error("Failed to fetch preset recipes:", err);
-         }
-      };
-
-      fetchPresetRecipes();
+      if (tabIndex === 0) {
+         setRecipeRows(
+            gameData
+               .questPresetRecipes(selectedLife, selectedRanks)
+               .map((recipe) => toRow(recipe, 1))
+         );
+      } else if (tabIndex === 1) {
+         setRecipeRows(
+            gameData
+               .marcoPresetRecipes(selectedMarco)
+               .map(({ recipe, quantity }) => toRow(recipe, quantity))
+         );
+      }
    }, [selectedLife, selectedRanks, selectedMarco, tabIndex]);
 
    // EFFECT 2: Handles the material search
@@ -105,37 +72,15 @@ const RecipeCalculator = () => {
    useEffect(() => {
       if (!selectedSearchMaterial) return;
 
-      const fetchMaterialRecipes = async () => {
-         try {
-            const res = await api.get(
-               `/recipes?materialId=${selectedSearchMaterial.id}`
-            );
-            const newRows = res.data.map((recipe) => ({
-               key: crypto.randomUUID(),
-               id: recipe.id,
-               name: recipe.rank
-                  ? `${recipe.name} (${recipe.rank})`
-                  : recipe.name,
-               quantity: 1,
-            }));
+      const newRows = gameData
+         .recipesUsingMaterial(selectedSearchMaterial.id)
+         .map((recipe) => toRow(recipe, 1));
 
-            // Add new recipes, preventing duplicates
-            setRecipeRows((prevRows) => {
-               const existingIds = new Set(prevRows.map((r) => r.id));
-               const uniqueNewRows = newRows.filter(
-                  (r) => !existingIds.has(r.id)
-               );
-               return [...prevRows, ...uniqueNewRows];
-            });
-
-            // Clear the search box after adding the recipes
-            setSelectedSearchMaterial(null);
-         } catch (err) {
-            console.error("Failed to fetch material recipes:", err);
-         }
-      };
-
-      fetchMaterialRecipes();
+      setRecipeRows((prevRows) => {
+         const existingIds = new Set(prevRows.map((r) => r.id));
+         return [...prevRows, ...newRows.filter((r) => !existingIds.has(r.id))];
+      });
+      setSelectedSearchMaterial(null);
    }, [selectedSearchMaterial]);
 
    return (

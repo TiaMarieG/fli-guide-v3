@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Box, Paper } from "@mui/material";
 import RecipeRow from "./RecipeRow";
-import api from "../../../api/axios";
+import { gameData } from "../../../lib/calculator";
 
 const generateEmptyRow = () => ({
    key: crypto.randomUUID(),
@@ -40,70 +40,11 @@ const RecipeForm = ({ setResults, presetRows }) => {
    };
 
    useEffect(() => {
-      const handler = setTimeout(() => {
-         const fetchBreakdownsForEachRecipe = async () => {
-            const validRows = rows.filter((row) => row.id);
-
-            if (validRows.length === 0) {
-               setResults({
-                  craftedMaterials: new Map(),
-                  baseMaterials: new Map(),
-               });
-               return;
-            }
-
-            const combined = {
-               craftedMaterials: new Map(),
-               baseMaterials: new Map(),
-            };
-
-            for (const row of validRows) {
-               try {
-                  const res = await api.get(`/recipe-breakdown/${row.id}`);
-                  const data = res.data;
-                  const quantity = row.quantity || 1;
-
-                  for (const mat of data.craftedMaterials || []) {
-                     const existing = combined.craftedMaterials.get(mat.name);
-                     const totalAmt = mat.amount * quantity;
-                     if (existing) {
-                        existing.amount += totalAmt;
-                     } else {
-                        combined.craftedMaterials.set(mat.name, {
-                           amount: totalAmt,
-                           sources: mat.sources,
-                        });
-                     }
-                  }
-
-                  for (const mat of data.baseMaterials || []) {
-                     const existing = combined.baseMaterials.get(mat.name);
-                     const totalAmt = mat.amount * quantity;
-                     if (existing) {
-                        existing.amount += totalAmt;
-                     } else {
-                        combined.baseMaterials.set(mat.name, {
-                           amount: totalAmt,
-                           sources: mat.sources,
-                        });
-                     }
-                  }
-               } catch (err) {
-                  console.error(
-                     `Failed to fetch breakdown for recipe ${row.id}:`,
-                     err
-                  );
-               }
-            }
-            setResults(combined);
-         };
-
-         fetchBreakdownsForEachRecipe();
-      }, 500); // Wait 500ms after the last change to `rows`
-
-      return () => {
-         clearTimeout(handler);
-      };
+      setResults(
+         gameData.calculateBreakdown(
+            rows.map((row) => ({ recipeId: row.id, quantity: row.quantity || 1 }))
+         )
+      );
    }, [rows, setResults]);
 
    return (

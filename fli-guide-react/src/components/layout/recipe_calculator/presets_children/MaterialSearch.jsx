@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { TextField, Box, Typography } from "@mui/material";
-import api from "../../../../api/axios";
+import { gameData } from "../../../../lib/calculator";
 
 const MaterialSearch = ({ onMaterialSelect }) => {
    const [materialQuery, setMaterialQuery] = useState("");
@@ -8,20 +8,9 @@ const MaterialSearch = ({ onMaterialSelect }) => {
    const [materialSelected, setMaterialSelected] = useState(false);
 
    useEffect(() => {
-      if (materialSelected) return;
-
-      if (materialQuery.length < 2) {
-         setMaterialSuggestions([]);
-         return;
-      }
-
-      const fetchOptions = setTimeout(() => {
-         api.get(`/search-materials?name=${materialQuery}`).then((res) =>
-            setMaterialSuggestions(res.data || [])
-         );
-      }, 300);
-
-      return () => clearTimeout(fetchOptions);
+      setMaterialSuggestions(
+         materialSelected ? [] : gameData.searchMaterials(materialQuery)
+      );
    }, [materialQuery, materialSelected]);
 
    const handleMaterialSelect = (material) => {

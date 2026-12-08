@@ -12,7 +12,7 @@ const MaterialSources = ({ material, onClose }) => {
    const { name, data } = material;
 
    const shouldShow = (field, source) => {
-      const type = source.collection_type;
+      const type = source.type;
 
       const hiddenFields = {
          profession: ["Material Shop", "Combat", "Marco's Shop", "Tool Shop"],
@@ -46,21 +46,19 @@ const MaterialSources = ({ material, onClose }) => {
                            mb: 1,
                         }}
                      >
-                        {source.collection_type}
+                        {source.type}
                      </Box>
 
-                     {shouldShow("profession", source) && source.profession_name && (
-                        <Typography>
-                           Profession: {source.profession_name}
-                        </Typography>
+                     {shouldShow("profession", source) && source.life && (
+                        <Typography>Life: {source.life}</Typography>
                      )}
 
-                     {shouldShow("map", source) && source.map_name && (
-                        <Typography>Map: {source.map_name}</Typography>
+                     {shouldShow("map", source) && source.location && (
+                        <Typography>Map: {source.location}</Typography>
                      )}
 
-                     {shouldShow("target", source) && source.target_name && (
-                        <Typography>Target: {source.target_name}</Typography>
+                     {shouldShow("target", source) && source.target && (
+                        <Typography>Target: {source.target}</Typography>
                      )}
                   </Box>
                ))

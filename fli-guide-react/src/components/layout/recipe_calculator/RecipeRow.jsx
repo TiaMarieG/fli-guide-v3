@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Box, TextField, IconButton, Tooltip } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
-import api from "../../../api/axios";
+import { displayName, gameData } from "../../../lib/calculator";
 
 const RecipeRow = ({
    index,
@@ -12,50 +12,23 @@ const RecipeRow = ({
    onRemoveRow,
    showRemove,
 }) => {
-   const [query, setQuery] = useState(
-      row.name && row.rank ? `${row.name} (${row.rank})` : row.name || ""
-   );
+   const [query, setQuery] = useState(displayName(row));
    const [suggestions, setSuggestions] = useState([]);
    const [selected, setSelected] = useState(!!row.id);
 
    const [activeIndex, setActiveIndex] = useState(-1);
 
    useEffect(() => {
-      const controller = new AbortController();
-      if (selected || query.length < 2) {
-         setSuggestions([]);
-         return;
-      }
-      const timeoutId = setTimeout(() => {
-         api.get("/search-recipes", {
-            params: { name: query },
-            signal: controller.signal,
-         })
-            .then((res) => {
-               setSuggestions(res.data || []);
-            })
-            .catch((err) => {
-               if (err.name !== "CanceledError") {
-                  console.error("Error fetching suggestions:", err);
-               }
-            });
-      }, 300);
-      return () => {
-         clearTimeout(timeoutId);
-         controller.abort();
-      };
+      setSuggestions(selected ? [] : gameData.searchRecipes(query));
    }, [query, selected]);
 
    const handleSelect = (recipe) => {
-      const displayName = recipe.rank
-         ? `${recipe.name} (${recipe.rank})`
-         : recipe.name;
       updateRow(index, {
          id: recipe.id,
          name: recipe.name,
-         rank: recipe.rank || null,
+         rank: recipe.rank,
       });
-      setQuery(displayName);
+      setQuery(displayName(recipe));
       setSelected(true);
       setSuggestions([]);
       setActiveIndex(-1);
@@ -146,12 +119,9 @@ const RecipeRow = ({
                            "&:hover": { backgroundColor: "#f0f0f0" },
                         }}
                      >
-                        <strong>
-                           {recipe.name}
-                           {recipe.rank ? ` (${recipe.rank})` : ""}
-                        </strong>
+                        <strong>{displayName(recipe)}</strong>
                         <br />
-                        <small>{recipe.profession}</small>
+                        <small>{recipe.life}</small>
                      </Box>
                   ))}
                </Box>
