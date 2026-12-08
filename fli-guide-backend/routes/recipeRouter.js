@@ -7,7 +7,6 @@ const {
    getRecipeBreakdown,
    searchRecipes,
    getLifeRanks,
-   getBisCategories,
    getMarcoRanks,
    getQuestRanks,
    searchMaterials,
@@ -24,7 +23,6 @@ router.get("/search-recipes", searchRecipes);
 
 // Preset endpoints
 router.get("/life-ranks", getLifeRanks);
-router.get("/bis-categories", getBisCategories);
 router.get("/marco-ranks", getMarcoRanks);
 router.get("/quest-ranks", getQuestRanks);
 router.get("/search-materials", searchMaterials);

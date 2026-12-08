@@ -49,7 +49,7 @@ const getRanks = async (req, res) => {
 
 // 4. Get recipes by category and/or preset option(and optional rank & name filter), including materials
 const getRecipes = async (req, res) => {
-   const { categoryId, ranks, name, lifeRankIds, bisCategoryIds, marcoRankIds, materialId } =
+   const { categoryId, ranks, name, lifeRankIds, marcoRankIds, materialId } =
       req.query;
 
    const where = {
@@ -88,13 +88,6 @@ const getRecipes = async (req, res) => {
             required: true,
          });
       }
-      if (bisCategoryIds) {
-         includeClauses.push({
-            model: db.BisCategory,
-            where: { id: { [Op.in]: bisCategoryIds.split(",") } },
-            required: true,
-         });
-      }
       if (marcoRankIds) {
          includeClauses.push({
             model: db.MarcoRank,
@@ -119,7 +112,6 @@ const getRecipes = async (req, res) => {
             quantity: rm.quantity,
          })),
          lifeRanks: recipe.LifeRanks?.map((r) => r.id) || [],
-         bisCategories: recipe.BisCategories?.map((b) => b.name) || [],
          marcoRequirements:
             recipe.MarcoRanks?.map((mr) => ({
                rank: mr.rank_number,
@@ -264,19 +256,6 @@ const getLifeRanks = async (req, res) => {
    }
 };
 
-// 8. Get all BiS categories (for best-in-slot gear preset)
-const getBisCategories = async (req, res) => {
-   try {
-      const categories = await db.BisCategory.findAll({
-         order: [["name", "ASC"]],
-      });
-      res.json(categories);
-   } catch (err) {
-      console.error(err);
-      res.status(500).json({ error: "Failed to fetch BiS categories" });
-   }
-};
-
 // 9. Get all Marco ranks (for shop upgrade preset)
 const getMarcoRanks = async (req, res) => {
    try {
@@ -340,7 +319,6 @@ module.exports = {
    getRecipeBreakdown,
    searchRecipes,
    getLifeRanks,
-   getBisCategories,
    getMarcoRanks,
    getQuestRanks,
    searchMaterials,

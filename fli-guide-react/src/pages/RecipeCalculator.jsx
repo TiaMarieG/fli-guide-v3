@@ -24,7 +24,6 @@ const RecipeCalculator = () => {
    // State for presets
    const [selectedRanks, setSelectedRanks] = useState([]);
    const [selectedLife, setSelectedLife] = useState([]);
-   const [selectedBis, setSelectedBis] = useState([]);
    const [selectedMarco, setSelectedMarco] = useState([]);
    const [tabIndex, setTabIndex] = useState(0);
 
@@ -39,13 +38,12 @@ const RecipeCalculator = () => {
       setRecipeRows([]);
       setSelectedLife([]);
       setSelectedRanks([]);
-      setSelectedBis([]);
       setSelectedMarco([]);
       setSelectedSearchMaterial(null);
       setTabIndex(0);
    };
 
-   // EFFECT 1: Handles the preset tabs (Quests, BiS, Marco's)
+   // EFFECT 1: Handles the preset tabs (Quests, Marco's)
    useEffect(() => {
       const fetchPresetRecipes = async () => {
          const params = new URLSearchParams();
@@ -67,10 +65,7 @@ const RecipeCalculator = () => {
                params.append("lifeRankIds", matchingLifeRankIds.join(","));
                hasActiveFilter = true;
             }
-         } else if (tabIndex === 1 && selectedBis.length > 0) {
-            params.append("bisCategoryIds", selectedBis.join(","));
-            hasActiveFilter = true;
-         } else if (tabIndex === 2 && selectedMarco.length > 0) {
+         } else if (tabIndex === 1 && selectedMarco.length > 0) {
             params.append("marcoRankIds", selectedMarco.join(","));
             hasActiveFilter = true;
          }
@@ -84,7 +79,7 @@ const RecipeCalculator = () => {
             const res = await api.get(`/recipes?${params.toString()}`);
             const newRows = res.data.map((recipe) => {
                let presetQuantity = 1;
-               if (tabIndex === 2 && recipe.marcoRequirements?.length > 0) {
+               if (tabIndex === 1 && recipe.marcoRequirements?.length > 0) {
                   presetQuantity = recipe.marcoRequirements[0].quantity;
                }
                return {
@@ -103,7 +98,7 @@ const RecipeCalculator = () => {
       };
 
       fetchPresetRecipes();
-   }, [selectedLife, selectedRanks, selectedBis, selectedMarco, tabIndex]);
+   }, [selectedLife, selectedRanks, selectedMarco, tabIndex]);
 
    // EFFECT 2: Handles the material search
    // This will ADD to the current list of recipes.
@@ -156,8 +151,6 @@ const RecipeCalculator = () => {
                            onRankChange={onRankChange}
                            selectedQuestLives={selectedLife}
                            onQuestLivesChange={setSelectedLife}
-                           selectedBiSCategories={selectedBis}
-                           onBiSCategoriesChange={setSelectedBis}
                            selectedMarcoRanks={selectedMarco}
                            onMarcoRanksChange={setSelectedMarco}
                            tabIndex={tabIndex}

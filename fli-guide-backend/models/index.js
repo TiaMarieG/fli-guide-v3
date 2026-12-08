@@ -12,14 +12,12 @@ const RecipeRankModel = require("./recipe_calculator_core/recipeRank");
 
 // Preset models
 const LifeRankModel = require("./presets/lifeRank");
-const BisCategoryModel = require("./presets/bisCategory");
 const MarcoRankModel = require("./presets/marcoRank");
 const QuestRankModel = require("./presets/questRank");
 
 // Join table models
 const RecipeMarcoModel = require("./joins/recipeMarco");
 const RecipeLifeRanksModel = require("./joins/recipeLifeRanks");
-const RecipeBisModel = require("./joins/recipeBis");
 
 const db = {};
 
@@ -35,12 +33,10 @@ db.Recipe = RecipeModel(sequelize, DataTypes);
 db.RecipeMaterial = RecipeMaterialModel(sequelize, DataTypes);
 db.RecipeRank = RecipeRankModel(sequelize, DataTypes);
 db.LifeRank = LifeRankModel(sequelize, DataTypes);
-db.BisCategory = BisCategoryModel(sequelize, DataTypes);
 db.MarcoRank = MarcoRankModel(sequelize, DataTypes);
 db.QuestRank = QuestRankModel(sequelize, DataTypes);
 db.RecipeMarco = RecipeMarcoModel(sequelize, DataTypes);
 db.RecipeLifeRanks = RecipeLifeRanksModel(sequelize, DataTypes);
-db.RecipeBis = RecipeBisModel(sequelize, DataTypes);
 
 // Core associations
 db.Material.hasMany(db.RecipeMaterial, { foreignKey: "material_id" });
@@ -65,19 +61,6 @@ db.Recipe.belongsToMany(db.LifeRank, {
 db.LifeRank.belongsToMany(db.Recipe, {
    through: db.RecipeLifeRanks,
    foreignKey: "life_rank_id",
-   otherKey: "recipe_id",
-});
-
-db.Recipe.belongsToMany(db.BisCategory, {
-   through: db.RecipeBis,
-   foreignKey: "recipe_id",
-   otherKey: "bis_category_id",
-});
-db.BisCategory.belongsToMany(db.Recipe, {
-   through: db.RecipeBis,
-   foreignKey: "bis_category_id",
-   otherKey: "recipe_id",
-   foreignKey: "bis_category_id",
    otherKey: "recipe_id",
 });
 

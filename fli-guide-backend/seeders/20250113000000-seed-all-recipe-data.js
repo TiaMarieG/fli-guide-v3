@@ -22,10 +22,8 @@ async up(queryInterface) {
          // Preset-related tables
          { table: "quest_ranks", file: "quest_ranks.sql" },
          { table: "life_ranks", file: "life_ranks.sql" },
-         { table: "bis_categories", file: "bis_categories.sql" },
          { table: "marco_ranks", file: "marco_ranks.sql" },
          { table: "recipe_life_ranks", file: "recipe_life_ranks.sql" },
-         { table: "recipe_bis", file: "recipe_bis.sql" },
          { table: "recipe_marco", file: "recipe_marco.sql" },
       ];
 

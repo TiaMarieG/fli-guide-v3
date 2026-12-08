@@ -10,7 +10,6 @@ import {
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 import QuestTab from "./presets_children/QuestTab";
-import BiSTab from "./presets_children/BiSTab";
 import MarcoTab from "./presets_children/MarcoTab";
 import MaterialSearch from "./presets_children/MaterialSearch";
 
@@ -29,8 +28,6 @@ const Presets = ({
    onRankChange,
    selectedQuestLives,
    onQuestLivesChange,
-   selectedBiSCategories,
-   onBiSCategoriesChange,
    selectedMarcoRanks,
    onMarcoRanksChange,
    tabIndex,
@@ -49,13 +46,6 @@ const Presets = ({
                />
             );
          case 1:
-            return (
-               <BiSTab
-                  selectedBiSCategories={selectedBiSCategories}
-                  onBiSCategoriesChange={onBiSCategoriesChange}
-               />
-            );
-         case 2:
             return (
                <MarcoTab
                   selectedMarcoRanks={selectedMarcoRanks}
@@ -102,7 +92,6 @@ const Presets = ({
                sx={{ mb: 2 }}
             >
                <Tab label="Quests" />
-               <Tab label="BiS Gear" />
                <Tab label="Marco's Shop" />
             </Tabs>
 
