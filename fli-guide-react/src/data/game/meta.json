@@ -1,0 +1,143 @@
+{
+  "lives": [
+    "Alchemist",
+    "Artist",
+    "Blacksmith",
+    "Carpenter",
+    "Cook",
+    "Tailor"
+  ],
+  "questRanks": [
+    "Novice",
+    "Fledgling",
+    "Apprentice",
+    "Adept",
+    "Expert",
+    "Master",
+    "Hero"
+  ],
+  "recipeRanks": [
+    "Ordinary",
+    "Fine",
+    "Notable",
+    "Supreme",
+    "Legendary"
+  ],
+  "categories": [
+    {
+      "life": "Blacksmith",
+      "category": "Weapon",
+      "hasRanks": true
+    },
+    {
+      "life": "Blacksmith",
+      "category": "Tool",
+      "hasRanks": true
+    },
+    {
+      "life": "Blacksmith",
+      "category": "Shield",
+      "hasRanks": true
+    },
+    {
+      "life": "Blacksmith",
+      "category": "Armor",
+      "hasRanks": false
+    },
+    {
+      "life": "Blacksmith",
+      "category": "Furniture",
+      "hasRanks": false
+    },
+    {
+      "life": "Blacksmith",
+      "category": "Material",
+      "hasRanks": false
+    },
+    {
+      "life": "Carpenter",
+      "category": "Weapon",
+      "hasRanks": true
+    },
+    {
+      "life": "Carpenter",
+      "category": "Tool",
+      "hasRanks": true
+    },
+    {
+      "life": "Carpenter",
+      "category": "Furniture",
+      "hasRanks": false
+    },
+    {
+      "life": "Carpenter",
+      "category": "Material",
+      "hasRanks": false
+    },
+    {
+      "life": "Tailor",
+      "category": "Armor",
+      "hasRanks": false
+    },
+    {
+      "life": "Tailor",
+      "category": "Furniture",
+      "hasRanks": false
+    },
+    {
+      "life": "Tailor",
+      "category": "Material",
+      "hasRanks": false
+    },
+    {
+      "life": "Alchemist",
+      "category": "Accessory",
+      "hasRanks": false
+    },
+    {
+      "life": "Alchemist",
+      "category": "Bomb",
+      "hasRanks": false
+    },
+    {
+      "life": "Alchemist",
+      "category": "Firework",
+      "hasRanks": false
+    },
+    {
+      "life": "Alchemist",
+      "category": "Furniture",
+      "hasRanks": false
+    },
+    {
+      "life": "Alchemist",
+      "category": "Potion",
+      "hasRanks": false
+    },
+    {
+      "life": "Alchemist",
+      "category": "Tool",
+      "hasRanks": true
+    },
+    {
+      "life": "Artist",
+      "category": "Furniture",
+      "hasRanks": false
+    },
+    {
+      "life": "Artist",
+      "category": "Material",
+      "hasRanks": false
+    },
+    {
+      "life": "Cook",
+      "category": "Food",
+      "hasRanks": false
+    },
+    {
+      "life": "Cook",
+      "category": "Furniture",
+      "hasRanks": false
+    }
+  ]
+}
