@@ -1,7 +1,5 @@
-# FLi Guide
+# FLi-Guide
 
-This repository is a deployment wrapper for the FLi Guide frontend and backend.
-
-See licensing terms in each submodule:
-- [Frontend (React)](./fli-guide-react/LICENSE)
-- [Backend (Node.js)](./fli-guide-backend/LICENSE)
+See the licensing terms in the app folder:
+- [Code (MIT)](./fli-guide-react/LICENSE)
+- [Game guide content and data (CC BY-NC-SA 4.0)](./fli-guide-react/LICENSE-content.txt)

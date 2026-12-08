@@ -54,15 +54,12 @@ const Footer = () => {
                ) : (
                   <>
                      <Typography gutterBottom>
-                        <strong>Effective Date:</strong> May 13, 2025
+                        <strong>Effective Date:</strong> December 8, 2026
                      </Typography>
                      <Typography gutterBottom>
-                        We do not collect or store any personal information.
-                        However, this site uses cookies to remember your
-                        preferences — such as settings for the interactive map
-                        and other tools — to enhance your experience. These
-                        cookies are not used for tracking and are never shared
-                        with third parties.
+                        FLi-Guide does not use cookies or analytics, and does
+                        not collect or store any personal information. The
+                        site's font is loaded from Google Fonts.
                      </Typography>
                      <Typography>
                         For any questions, contact:{" "}

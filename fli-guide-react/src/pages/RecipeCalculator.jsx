@@ -1,6 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Container, Grid, Box, Button } from "@mui/material";
 import { gameData } from "../lib/calculator";
+import { emptyRow, toRow, withPlaceholder } from "../lib/rows";
 
 // Data and component imports
 import BaseLayout from "../components/layout/templates/BaseLayout";
@@ -11,22 +12,17 @@ import Results from "../components/layout/recipe_calculator/Results";
 import MaterialSources from "../components/layout/recipe_calculator/MaterialSources";
 import headerImage from "../assets/images/banners/world_crafting_icons.jpg";
 
-const toRow = (recipe, quantity) => ({
-   key: crypto.randomUUID(),
-   id: recipe.id,
-   name: recipe.name,
-   rank: recipe.rank,
-   quantity,
-});
-
 const RecipeCalculator = () => {
-   const [results, setResults] = useState({
-      craftedMaterials: new Map(),
-      baseMaterials: new Map(),
-   });
-
-   const [recipeRows, setRecipeRows] = useState([]);
+   const [rows, setRows] = useState(() => [emptyRow()]);
    const [selectedMaterial, setSelectedMaterial] = useState(null);
+
+   const results = useMemo(
+      () =>
+         gameData.calculateBreakdown(
+            rows.map((row) => ({ recipeId: row.id, quantity: row.quantity || 1 }))
+         ),
+      [rows]
+   );
 
    // State for presets
    const [selectedRanks, setSelectedRanks] = useState([]);
@@ -38,50 +34,50 @@ const RecipeCalculator = () => {
       setSelectedRanks(newRanks);
    }, []);
 
-   // State for the material search autocomplete
-   const [selectedSearchMaterial, setSelectedSearchMaterial] = useState(null);
-
    const handleResetAll = () => {
-      setRecipeRows([]);
+      setRows([emptyRow()]);
       setSelectedLife([]);
       setSelectedRanks([]);
       setSelectedMarco([]);
-      setSelectedSearchMaterial(null);
       setTabIndex(0);
    };
 
-   // EFFECT 1: Handles the preset tabs (Quests, Marco's)
+   // Adds every recipe that uses the chosen material, keeping the rows already in the calculator.
+   const handleMaterialSelect = (material) => {
+      const newRows = gameData
+         .recipesUsingMaterial(material.id)
+         .map((recipe) => toRow(recipe, 1));
+
+      setRows((prevRows) => {
+         const filled = prevRows.filter((r) => r.id);
+         const existingIds = new Set(filled.map((r) => r.id));
+         return withPlaceholder([
+            ...filled,
+            ...newRows.filter((r) => !existingIds.has(r.id)),
+         ]);
+      });
+   };
+
+   // Selecting a preset replaces the calculator's rows with that preset's recipes.
    useEffect(() => {
       if (tabIndex === 0) {
-         setRecipeRows(
-            gameData
-               .questPresetRecipes(selectedLife, selectedRanks)
-               .map((recipe) => toRow(recipe, 1))
+         setRows(
+            withPlaceholder(
+               gameData
+                  .questPresetRecipes(selectedLife, selectedRanks)
+                  .map((recipe) => toRow(recipe, 1))
+            )
          );
       } else if (tabIndex === 1) {
-         setRecipeRows(
-            gameData
-               .marcoPresetRecipes(selectedMarco)
-               .map(({ recipe, quantity }) => toRow(recipe, quantity))
+         setRows(
+            withPlaceholder(
+               gameData
+                  .marcoPresetRecipes(selectedMarco)
+                  .map(({ recipe, quantity }) => toRow(recipe, quantity))
+            )
          );
       }
    }, [selectedLife, selectedRanks, selectedMarco, tabIndex]);
-
-   // EFFECT 2: Handles the material search
-   // This will ADD to the current list of recipes.
-   useEffect(() => {
-      if (!selectedSearchMaterial) return;
-
-      const newRows = gameData
-         .recipesUsingMaterial(selectedSearchMaterial.id)
-         .map((recipe) => toRow(recipe, 1));
-
-      setRecipeRows((prevRows) => {
-         const existingIds = new Set(prevRows.map((r) => r.id));
-         return [...prevRows, ...newRows.filter((r) => !existingIds.has(r.id))];
-      });
-      setSelectedSearchMaterial(null);
-   }, [selectedSearchMaterial]);
 
    return (
       <BaseLayout headerImage={headerImage}>
@@ -100,8 +96,7 @@ const RecipeCalculator = () => {
                            onMarcoRanksChange={setSelectedMarco}
                            tabIndex={tabIndex}
                            onTabChange={setTabIndex}
-                           selectedMaterial={selectedSearchMaterial}
-                           onMaterialSelect={setSelectedSearchMaterial}
+                           onMaterialSelect={handleMaterialSelect}
                         />
                      </Grid>
                      <Grid size={{ xs: 12, md: 6 }}>
@@ -122,11 +117,7 @@ const RecipeCalculator = () => {
                         </Box>
                      </Grid>
                      <Grid>
-                        <RecipeForm
-                           setResults={setResults}
-                           presetRows={recipeRows}
-                           setSelectedMaterial={setSelectedMaterial}
-                        />
+                        <RecipeForm rows={rows} setRows={setRows} />
                      </Grid>
                   </Grid>
                </Grid>

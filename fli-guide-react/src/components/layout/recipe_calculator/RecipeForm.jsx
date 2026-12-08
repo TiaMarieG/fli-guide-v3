@@ -1,51 +1,28 @@
-import { useState, useEffect } from "react";
 import { Box, Paper } from "@mui/material";
 import RecipeRow from "./RecipeRow";
-import { gameData } from "../../../lib/calculator";
+import { emptyRow } from "../../../lib/rows";
 
-const generateEmptyRow = () => ({
-   key: crypto.randomUUID(),
-   id: "",
-   name: "",
-   quantity: 1,
-});
-
-const RecipeForm = ({ setResults, presetRows }) => {
-   const [rows, setRows] = useState([generateEmptyRow()]);
-
-   useEffect(() => {
-      if (presetRows && presetRows.length > 0) {
-         setRows(presetRows);
-      } else {
-         setRows([generateEmptyRow()]);
-      }
-   }, [presetRows]);
-
+const RecipeForm = ({ rows, setRows }) => {
    const addRow = (afterIndex) => {
-      const newRow = generateEmptyRow();
-      const updated = [...rows];
-      updated.splice(afterIndex + 1, 0, newRow);
-      setRows(updated);
+      setRows((prev) => [
+         ...prev.slice(0, afterIndex + 1),
+         emptyRow(),
+         ...prev.slice(afterIndex + 1),
+      ]);
    };
 
    const removeRow = (indexToRemove) => {
-      const updated = rows.filter((_, i) => i !== indexToRemove);
-      setRows(updated.length ? updated : [generateEmptyRow()]);
+      setRows((prev) => {
+         const updated = prev.filter((_, i) => i !== indexToRemove);
+         return updated.length ? updated : [emptyRow()];
+      });
    };
 
    const updateRow = (index, updatedValues) => {
-      const updated = [...rows];
-      updated[index] = { ...updated[index], ...updatedValues };
-      setRows(updated);
-   };
-
-   useEffect(() => {
-      setResults(
-         gameData.calculateBreakdown(
-            rows.map((row) => ({ recipeId: row.id, quantity: row.quantity || 1 }))
-         )
+      setRows((prev) =>
+         prev.map((row, i) => (i === index ? { ...row, ...updatedValues } : row))
       );
-   }, [rows, setResults]);
+   };
 
    return (
       <Box>

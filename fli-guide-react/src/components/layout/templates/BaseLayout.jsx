@@ -1,4 +1,3 @@
-import NavBar from "../NavBar";
 import Footer from "../Footer";
 import { Box } from "@mui/material";
 
@@ -40,7 +39,6 @@ const BaseLayout = ({ children, headerImage }) => {
                   minHeight: "100%",
                }}
             >
-               <NavBar />
                <Box flexGrow={1}>{children}</Box>
                <Footer />
             </Box>
