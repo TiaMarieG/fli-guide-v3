@@ -7,16 +7,12 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: fli-guide-react
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: fli-guide-react/package-lock.json
       - run: npm ci
       - run: npm run validate:data
       - run: npm run typecheck

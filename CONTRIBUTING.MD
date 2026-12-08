@@ -15,4 +15,4 @@ You retain full copyright.
 
 ## Contribution Instructions
 
-For contribution steps, please read through the [README.md](../README.md) file. This covers everything you need to know to become a contributor to FLI-Guide.
+For contribution steps, please read through the [README.md](./README.md) file. This covers everything you need to know to become a contributor to FLI-Guide.

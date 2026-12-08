@@ -16,14 +16,11 @@ It's a static site: all game data ships with the app as JSON and the calculation
 Requires Node.js 22 or newer.
 
 ```bash
-cd fli-guide-react
 npm install
 npm run dev
 ```
 
 ## Scripts
-
-Run from `fli-guide-react/`:
 
 | Command | What it does |
 |---|---|
@@ -38,7 +35,6 @@ Run from `fli-guide-react/`:
 ## Project structure
 
 ```
-fli-guide-react/
 ├── scripts/validate-data.ts     # Game data validator
 └── src/
     ├── data/game/               # Game data (JSON) and its types
@@ -49,7 +45,7 @@ fli-guide-react/
 
 ## Editing game data
 
-All game data lives in `fli-guide-react/src/data/game/`:
+All game data lives in `src/data/game/`:
 
 | File | Contents |
 |---|---|
@@ -62,17 +58,19 @@ Each record is on its own line so diffs show exactly what changed. After editing
 
 ## Deploying
 
-The build output is plain static files, so any static host works (Cloudflare Pages, Netlify, GitHub Pages and so on). Use these settings:
+The site is hosted on Vercel. Import the repository in Vercel and it detects Vite automatically; the defaults work as-is:
 
-- **Root directory:** `fli-guide-react`
+- **Framework preset:** Vite
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
 
+Vercel redeploys on every push to `main` and creates a preview deployment for other branches.
+
 ## License
 
-- Code: [MIT](./fli-guide-react/LICENSE)
-- Game guide content and data: [CC BY-NC-SA 4.0](./fli-guide-react/LICENSE-content.txt)
+- Code: [MIT](./LICENSE)
+- Game guide content and data: [CC BY-NC-SA 4.0](./LICENSE-content.txt)
 
-See [CONTRIBUTING.MD](./fli-guide-react/CONTRIBUTING.MD) for the contributor agreement.
+See [CONTRIBUTING.MD](./CONTRIBUTING.MD) for the contributor agreement.
 
 FLi-Guide is a fan project and is not affiliated with or endorsed by LEVEL-5. Fantasy Life and related marks are trademarks of their respective owners.

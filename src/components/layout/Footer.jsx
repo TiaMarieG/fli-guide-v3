@@ -100,7 +100,7 @@ const Footer = () => {
                }}
             >
                <Typography variant="body2">
-                  &copy; 2025 www.fli-guide.com
+                  &copy; 2025–2026 FLi-Guide
                </Typography>
 
                <Box
